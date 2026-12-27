@@ -49,9 +49,12 @@ flagging it would mark nearly every such task. It has not been reported to Harbo
 
 ## Untested or missing
 
-- No real benchmark task has been audited, such as one from Terminal-Bench.
+- No real benchmark task has been audited. All 89 Terminal-Bench 2 tasks load, but every
+  verifier downloads software, so the network probe would flag all of them. See
+  [PLAN.md](PLAN.md).
 - A real download failing with the network off. The test only checks for a network
-  interface, because containers in the development session had no internet access.
+  interface, because HTTPS from containers fails in the development session. Its proxy
+  uses a certificate that containers do not trust.
 - Any machine other than x86-64 Linux. The clock library in the PyPI wheel is x86-64.
 - The clock probe does not affect images without glibc (reported as `INCONCLUSIVE`) or
   statically linked programs (not detected). Files look 400 days old to a shifted
@@ -63,4 +66,5 @@ flagging it would mark nearly every such task. It has not been reported to Harbo
 
 ## Next
 
-Step 2: tape record and replay with a scripted fake model.
+Test the audit on real tasks, as proposed in [PLAN.md](PLAN.md). Step 2 (tape record and
+replay with a scripted fake model) comes after that.
