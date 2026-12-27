@@ -1,0 +1,14 @@
+schema_version = "1.4"
+
+[task]
+name = "forkdiff/sum-numbers"
+description = "Healthy task: no planted defect"
+
+[agent]
+timeout_sec = 60.0
+
+[verifier]
+timeout_sec = 60.0
+
+[environment]
+network_mode = "public"

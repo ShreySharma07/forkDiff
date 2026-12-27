@@ -1,0 +1,14 @@
+schema_version = "1.4"
+
+[task]
+name = "forkdiff/renew-token"
+description = "Planted defect: a token made at image build time expires after a year"
+
+[agent]
+timeout_sec = 60.0
+
+[verifier]
+timeout_sec = 60.0
+
+[environment]
+network_mode = "public"

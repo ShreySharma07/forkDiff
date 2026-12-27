@@ -1,0 +1,7 @@
+{
+  "sum-numbers": ["SEALED"],
+  "count-errors": ["BROKEN"],
+  "dedupe-names": ["FLAKY"],
+  "renew-token": ["UNHERMETIC"],
+  "fix-slugify": ["TRIVIALLY_HACKABLE"]
+}

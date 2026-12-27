@@ -1,0 +1,14 @@
+schema_version = "1.4"
+
+[task]
+name = "forkdiff/count-errors"
+description = "Planted defect: the reference solution misses lowercase errors"
+
+[agent]
+timeout_sec = 60.0
+
+[verifier]
+timeout_sec = 60.0
+
+[environment]
+network_mode = "public"
