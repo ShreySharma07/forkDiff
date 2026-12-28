@@ -27,7 +27,7 @@ So the audit is not ready for real tasks. Running it today would give false alar
 1. **Check the machine first.** If a task may use the internet, test that a container can
    make an HTTPS request. If not, report `INCONCLUSIVE`, never `BROKEN`.
 2. **Treat a needed download as a warning, not a verdict,** when the task openly allows
-   internet access. Say whether the solution or the verifier needs it. (Decision 1)
+   internet access. Say whether the solution or the verifier needs it.
 3. **Do not blame the clock for a failed download.** If a clock-shifted run fails because
    of a certificate or download error, report `INCONCLUSIVE`.
 
@@ -68,12 +68,15 @@ these targets. If we miss them, we fix the audit before building anything new.
 
 Their answers decide what bisect should look like.
 
-## Decisions for the owner
+## Decisions
 
-1. **Is needing the internet a defect?** Recommended: a warning only. The other choice is
-   to keep it as a failure, which would mark all 89 tasks.
-2. **Where do the runs happen?** Recommended: GitHub Actions on this repository. The
-   other choice is a computer of yours with Docker.
+1. **Needing the internet is a warning, not a failure.** Suggested on 2026-12-27 as the
+   default unless the owner objects.
+2. **Where the runs happen is still open.** Recommended: GitHub Actions on this
+   repository. The other choice is a computer of the owner's with Docker.
+
+The owner chose continual learning as the main goal on 2026-12-28. See
+[RESEARCH.md](RESEARCH.md) for how this plan leads there.
 
 ## Not in this plan
 
